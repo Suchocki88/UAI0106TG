@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 1.6 Teacher Guide - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 100%;
+            max-height: 1600px;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            height: 1600px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+        
+        .scroll-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .scroll-content::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        .scroll-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .scroll-content::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 5px;
+        }
+        
+        .scroll-content::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .lesson-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+
+        .lesson-info div {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .objectives-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            margin-bottom: 20px;
+        }
+
+        .materials-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+            margin-bottom: 20px;
+        }
+
+        .timing-box {
+            background: #f3e5f5;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 4px solid #9c27b0;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        .important-box {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            margin: 15px 0;
+        }
+
+        .important-box::before {
+            content: "⚠️ IMPORTANT: ";
+            font-weight: bold;
+            color: #e65100;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .tip-box {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #0288d1;
+            margin: 15px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 TIP: ";
+            font-weight: bold;
+            color: #01579b;
+        }
+
+        .note-box {
+            background: #fff9c4;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #fbc02d;
+            margin: 15px 0;
+        }
+
+        .note-box::before {
+            content: "📝 NOTE: ";
+            font-weight: bold;
+            color: #f57c00;
+        }
+
+        .activity-box {
+            background: #fce4ec;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #e91e63;
+            margin: 15px 0;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #764ba2;
+        }
+
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        strong {
+            color: #333;
+        }
+
+        .timeline {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .timeline-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: #9c27b0;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .troubleshooting {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #f44336;
+            margin: 15px 0;
+        }
+
+        .troubleshooting h4 {
+            color: #c62828;
+            margin-top: 0;
+        }
+
+        @media print {
+            .print-button {
+                display: none;
+            }
+            body {
+                background: white;
+                max-height: none;
+                overflow: visible;
+            }
+            .page-container {
+                height: auto;
+            }
+            .scroll-content {
+                overflow: visible;
+            }
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="header">
+            <h1>Lesson 1.6: Launching Your Creative Journey</h1>
+            <div class="subtitle">Teacher's Guide</div>
+            <div class="lesson-info">
+                <div><strong>Type:</strong> Project Day</div>
+                <div><strong>Duration:</strong> 50 minutes</div>
+                <div><strong>Chapter:</strong> 1</div>
+            </div>
+        </div>
+        
+        <div class="scroll-content">
+            <button class="print-button" onclick="window.print()">🖨️ Print / Save PDF</button>
+
+            <div class="section">
+                <h2>Lesson Overview</h2>
+                <div class="objectives-box">
+                    <h3 style="margin-top: 0; color: #2e7d32;">Learning Objectives</h3>
+                    <p>By the end of this lesson, students will be able to:</p>
+                    <ul>
+                        <li>Understand the scope and purpose of the semester-long creative writing project</li>
+                        <li>Identify their creative format choice and initial story direction</li>
+                        <li>Conduct productive brainstorming sessions with Alia</li>
+                        <li>Document their creative process in their field journal</li>
+                        <li>Distinguish between AI as tool vs. AI as replacement in creative work</li>
+                    </ul>
+                </div>
+
+                <div class="materials-box">
+                    <h3 style="margin-top: 0; color: #1565c0;">Materials Needed</h3>
+                    <ul>
+                        <li>Student devices with internet access</li>
+                        <li>Access to Alia (Claude AI) for all students</li>
+                        <li>Field journals (students should have pages 166-200 available)</li>
+                        <li>Student lesson guide (provided separately)</li>
+                        <li>Projector/screen for displaying instructions (optional but helpful)</li>
+                    </ul>
+                </div>
+
+                <div class="important-box">
+                    This is the FIRST Project Day. Students are launching a semester-long creative collaboration with AI. Your role today is to:
+                    <ul style="margin-top: 10px;">
+                        <li>Frame this as an exciting research opportunity (not just "write a story")</li>
+                        <li>Emphasize that documentation matters more than creative quality</li>
+                        <li>Help students overcome initial anxiety about "not being creative"</li>
+                        <li>Model curiosity about what AI collaboration will reveal</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Lesson Timeline</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="time-badge">5 min</span> <strong>Introduction:</strong> Frame the project
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-badge">15 min</span> <strong>Part A:</strong> Individual brainstorming in field journals
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-badge">25 min</span> <strong>Part B:</strong> First structured Alia session (5 rounds)
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-badge">8 min</span> <strong>Part C:</strong> Team sharing and discussion
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time-badge">2 min</span> <strong>Closing:</strong> Looking ahead and homework
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Introduction (5 minutes)</h2>
+
+                <h3>Opening Frame</h3>
+                <p><strong>Key message to emphasize:</strong></p>
+                <div class="activity-box" style="font-style: italic;">
+                    "Today you're launching your semester-long creative project. But here's what's different from any creative writing you've done before: your grade isn't based on whether your story is 'good.' It's based on how well you <strong>document and understand the creative collaboration</strong> between you and AI.<br><br>
+                    
+                    You're learning what human-AI partnership actually feels like. That makes you researchers, not just writers. Your honest observations—including frustrations and failures—are exactly what matters."
+                </div>
+
+                <h3>What to Address</h3>
+                <ul>
+                    <li><strong>For students who say "I'm not creative":</strong> "This isn't about talent. It's about experiencing AI collaboration. Even a simple story with excellent documentation earns full credit."</li>
+                    <li><strong>For students worried about workload:</strong> "Most of the work happens during Project Days in class. This is manageable."</li>
+                    <li><strong>For students asking "Can AI just write it?":</strong> "You'll discover why that doesn't work. AI needs a human director. You're learning to be that director."</li>
+                </ul>
+
+                <h3>Quick Overview of the Project</h3>
+                <p>Display or briefly explain:</p>
+                <ul>
+                    <li>Format options (fiction, drama, poetry, hybrid)</li>
+                    <li>Word count ranges (2,500-4,000 for most formats)</li>
+                    <li>What gets graded: <strong>Documentation (60 pts field journal + 40 pts reflections) NOT creative quality</strong></li>
+                    <li>Timeline: 8 Project Days across the semester</li>
+                </ul>
+
+                <div class="tip-box">
+                    Keep this introduction brief. Students learn by doing today. You'll reinforce these points as the semester progresses.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Part A: Individual Brainstorming (15 minutes)</h2>
+                <div class="timing-box">⏱️ 15 minutes - Students work independently</div>
+
+                <h3>Instructions to Students</h3>
+                <p>Direct students to open their field journals to page 166 and write:</p>
+                <ul>
+                    <li>Today's date</li>
+                    <li>Title: "Project Launch - Initial Ideas"</li>
+                </ul>
+
+                <p>Students should explore in writing:</p>
+                <ol>
+                    <li><strong>What format calls to you?</strong> (Story? Screenplay? Poems? Why?)</li>
+                    <li><strong>What themes or ideas interest you?</strong> (What do you want to explore?)</li>
+                    <li><strong>Initial story seeds</strong> (2-3 rough ideas - character, situation, "what if," theme, image)</li>
+                </ol>
+
+                <div class="tip-box">
+                    Emphasize: "These are rough ideas. You're not committing to anything permanent. Just get thoughts on paper."
+                </div>
+
+                <h3>Your Role During This Time</h3>
+                <ul>
+                    <li><strong>Circulate quietly</strong> - observe who's writing, who's stuck</li>
+                    <li><strong>Brief interventions</strong> for students staring at blank pages:
+                        <ul>
+                            <li>"What's your favorite movie/book/show? Could you write something in that genre?"</li>
+                            <li>"What's something you're curious about? That could be a theme."</li>
+                            <li>"Start with format: would you rather write dialogue (play/screenplay) or description (story)?"</li>
+                        </ul>
+                    </li>
+                    <li><strong>Don't solve their creative dilemmas</strong> - gentle prompts only</li>
+                    <li><strong>Monitor time</strong> - give 2-minute warning before moving on</li>
+                </ul>
+
+                <div class="note-box">
+                    Some students will fill pages. Others will struggle to write a paragraph. Both are fine for Day 1. The structured Alia session will help unstick students.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Part B: First Alia Session (25 minutes)</h2>
+                <div class="timing-box">⏱️ 25 minutes - Students work with Alia through 5 structured rounds</div>
+
+                <h3>Before Students Begin</h3>
+                <div class="important-box">
+                    Tell students: "You're about to conduct your first formal experiment with Alia. As you work, pay attention to TWO things:<br><br>
+                    <strong>1. What Alia says</strong> (the content)<br>
+                    <strong>2. What the collaboration FEELS like</strong> (the experience)<br><br>
+                    Both matter. Document both in your field journal."
+                </div>
+
+                <h3>The Five Rounds</h3>
+                <p>Students should work through these sequentially, documenting after each round:</p>
+
+                <div class="activity-box">
+                    <h4>Round 1: Opening the Conversation (~4 min)</h4>
+                    <p><strong>Prompt to try:</strong></p>
+                    <p style="font-style: italic; margin-left: 20px;">"I'm starting a creative writing project for a semester. I'm interested in [genre/themes]. Can you help me brainstorm some possible story/screenplay/poem concepts that explore [your interest]?"</p>
+                    <p><strong>What to document:</strong></p>
+                    <ul>
+                        <li>Which ideas were interesting vs. generic?</li>
+                        <li>What surprised you?</li>
+                        <li>How does this compare to brainstorming alone?</li>
+                    </ul>
+                </div>
+
+                <div class="activity-box">
+                    <h4>Round 2: Developing an Idea (~5 min)</h4>
+                    <p><strong>Prompt to try:</strong></p>
+                    <p style="font-style: italic; margin-left: 20px;">"I'm most drawn to [concept]. Help me think about: What's the central conflict? Who is the main character and what makes them interesting? What makes this fresh rather than predictable?"</p>
+                    <p><strong>What to document:</strong></p>
+                    <ul>
+                        <li>What did AI add that you wouldn't have thought of?</li>
+                        <li>What felt helpful vs. off-target?</li>
+                        <li>Are you leading or following?</li>
+                    </ul>
+                </div>
+
+                <div class="activity-box">
+                    <h4>Round 3: Testing Critical Thinking (~4 min)</h4>
+                    <p><strong>Prompt to try:</strong></p>
+                    <p style="font-style: italic; margin-left: 20px;">"What would make this idea fail? What clichés should I avoid? What's been overdone in this genre? What would make this story/screenplay/poem genuinely original?"</p>
+                    <p><strong>What to document:</strong></p>
+                    <ul>
+                        <li>Can AI think critically about creative choices?</li>
+                        <li>Are its warnings helpful or obvious?</li>
+                        <li>Is AI better at generating or evaluating?</li>
+                    </ul>
+                </div>
+
+                <div class="activity-box">
+                    <h4>Round 4: Taking Creative Control (~4 min)</h4>
+                    <p><strong>Prompt to try:</strong></p>
+                    <p style="font-style: italic; margin-left: 20px;">"Here's what I'm thinking: [YOUR refined vision]. What questions should I be asking myself as I develop this? What challenges might I face?"</p>
+                    <p><strong>What to document:</strong></p>
+                    <ul>
+                        <li>Does AI follow your lead?</li>
+                        <li>Do its questions deepen your thinking?</li>
+                        <li>How does it feel to steer the conversation?</li>
+                    </ul>
+                </div>
+
+                <div class="activity-box">
+                    <h4>Round 5: First Reflection (~8 min)</h4>
+                    <p><strong>This is NOT with Alia - this is student reflection in field journal</strong></p>
+                    <p><strong>Students write:</strong></p>
+                    <ul>
+                        <li>What's it like to create with AI?</li>
+                        <li>What role am I playing? What role is AI playing?</li>
+                        <li>What feels empowering? What feels weird or limiting?</li>
+                        <li>Do I feel "supercharged" or does something feel off?</li>
+                    </ul>
+                </div>
+
+                <h3>Your Role During This Time</h3>
+                <ul>
+                    <li><strong>Monitor pacing</strong> - call out when to move to next round</li>
+                    <li><strong>Circulate</strong> - read over shoulders, observe patterns</li>
+                    <li><strong>Note interesting discoveries</strong> for class discussion later</li>
+                    <li><strong>Help stuck students</strong>:
+                        <ul>
+                            <li>If Alia isn't responding well: "Try being more specific"</li>
+                            <li>If student doesn't know what to ask: "Start with Round 1's prompt"</li>
+                            <li>If student's idea is too vague: "Pick one specific element to ask about"</li>
+                        </ul>
+                    </li>
+                    <li><strong>Resist solving creative problems</strong> - let them work it out with AI</li>
+                </ul>
+
+                <div class="tip-box">
+                    Round 5 (reflection) is CRITICAL. Don't let students skip it. This is where they process the experience, which is the heart of the assignment.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Part C: Team Sharing (8 minutes)</h2>
+                <div class="timing-box">⏱️ 8 minutes - Pairs or groups of 3</div>
+
+                <h3>Instructions to Students</h3>
+                <p>Direct students to form pairs or groups of 3. Each person shares (3-4 minutes per person):</p>
+                <ol>
+                    <li>The creative idea I'm excited about</li>
+                    <li>One surprising moment from working with Alia</li>
+                    <li>One thing that felt frustrating or limiting</li>
+                    <li>One question I have about moving forward</li>
+                </ol>
+
+                <p><strong>Partners respond:</strong></p>
+                <ul>
+                    <li>What sounds most interesting?</li>
+                    <li>One thought or suggestion</li>
+                    <li>Encouragement</li>
+                </ul>
+
+                <h3>Your Role</h3>
+                <ul>
+                    <li><strong>Circulate and eavesdrop</strong> - listen for:
+                        <ul>
+                            <li>Common frustrations (address in closing)</li>
+                            <li>Surprising discoveries (highlight for class)</li>
+                            <li>Misconceptions about the project (clarify now)</li>
+                            <li>Great creative ideas (affirm publicly)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Keep time</strong> - ensure both/all students get to share</li>
+                    <li><strong>Monitor energy</strong> - are students engaged or checked out?</li>
+                </ul>
+
+                <div class="note-box">
+                    This sharing builds accountability ("my team knows what I'm working on") and community ("we're all figuring this out together").
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Closing (2 minutes)</h2>
+                <div class="timing-box">⏱️ 2 minutes</div>
+
+                <h3>Wrap Up the Day</h3>
+                <p><strong>Acknowledge common themes you heard:</strong></p>
+                <ul>
+                    <li>"Many of you found AI's first suggestions generic - that's normal. You'll learn better prompting."</li>
+                    <li>"Several people felt excited by AI brainstorming but unsure about originality - we'll explore that tension."</li>
+                    <li>"Some of you struggled with vague prompts getting vague responses - specificity matters."</li>
+                </ul>
+
+                <h3>Looking Ahead</h3>
+                <div class="activity-box" style="background: #e8f5e9; border-left-color: #4caf50;">
+                    <p><strong>Before next class (optional but encouraged):</strong></p>
+                    <ul>
+                        <li>Continue brainstorming with Alia (30-45 min)</li>
+                        <li>Write a paragraph describing your current creative direction</li>
+                        <li>Document in field journal: What worked? What didn't? How are you feeling?</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Next Project Day:</strong> Lesson 2.9 - Character Development (several weeks from now)</p>
+                    <p>In between, you'll learn about how AI learns, which will help you collaborate more effectively!</p>
+                </div>
+
+                <h3>Final Message</h3>
+                <p><strong>Remind students:</strong></p>
+                <div class="activity-box" style="font-style: italic;">
+                    "This is a semester-long journey. You don't need everything figured out today. Your ideas will evolve - that's normal and good. What matters most is documenting your creative process honestly in your field journal. That documentation is your real work."
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Anticipated Challenges & Solutions</h2>
+
+                <div class="troubleshooting">
+                    <h4>Challenge: "I'm not creative / I can't write"</h4>
+                    <p><strong>Response:</strong> "This isn't about being a 'good writer.' It's about experiencing AI collaboration. Think of this as a research project where YOU are the researcher. Even a simple story with excellent documentation earns full credit. Your job is to observe and document, not to create a masterpiece."</p>
+                </div>
+
+                <div class="troubleshooting">
+                    <h4>Challenge: "AI's suggestions are all boring/generic"</h4>
+                    <p><strong>Response:</strong> "That's a great observation! Document it in your journal. This is exactly the kind of limitation we want to understand. As you learn prompt engineering in Chapter 3, you'll get better results. For now, note what doesn't work—that's valuable data."</p>
+                </div>
+
+                <div class="troubleshooting">
+                    <h4>Challenge: "I have no ideas at all"</h4>
+                    <p><strong>Response:</strong> "Start with format instead of content. Would you rather write dialogue (screenplay/play) or description (story)? Pick one, then ask Alia: 'I want to write a [format]. What are some possible premises?' Let AI jumpstart you, then you refine."</p>
+                </div>
+
+                <div class="troubleshooting">
+                    <h4>Challenge: "Can't AI just write it for me?"</h4>
+                    <p><strong>Response:</strong> "Try it! Ask Alia to write your whole story. You'll discover why that doesn't work—it'll be generic, won't reflect YOUR vision, and won't teach you anything. You need to direct AI, not just let it run. That's what you're learning this semester."</p>
+                </div>
+
+                <div class="troubleshooting">
+                    <h4>Challenge: Student spends all time perfecting one prompt instead of moving through rounds</h4>
+                    <p><strong>Response:</strong> "You'll have all semester to refine. For today, move through all five rounds even if they're rough. Breadth over depth right now. You're getting a feel for the process."</p>
+                </div>
+
+                <div class="troubleshooting">
+                    <h4>Challenge: Student gets completely off-task (chatting with Alia about unrelated topics)</h4>
+                    <p><strong>Response:</strong> Redirect privately: "I see you're exploring Alia, which is natural. But for this class period, focus on your creative project brainstorming. Save the other experiments for your own time."</p>
+                </div>
+
+                <div class="troubleshooting">
+                    <h4>Challenge: Student rushes through without documenting</h4>
+                    <p><strong>Response:</strong> "Remember, documentation IS the assignment. Alia's responses don't matter if you don't record what you're learning. Slow down. Reflect. Write about the experience, not just what AI said."</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Assessment Notes</h2>
+
+                <h3>What to Look For Today</h3>
+                <p>As you circulate, note:</p>
+                <ul>
+                    <li><strong>Engagement level:</strong> Are students actually working or just going through motions?</li>
+                    <li><strong>Documentation quality:</strong> Are they writing specific observations or vague generalizations?</li>
+                    <li><strong>Collaboration style:</strong> Are they directing AI or passively accepting whatever it says?</li>
+                    <li><strong>Honesty in reflection:</strong> Are they documenting frustrations or only positives?</li>
+                </ul>
+
+                <h3>What NOT to Assess Yet</h3>
+                <ul>
+                    <li>Quality of their creative ideas (not relevant to grade)</li>
+                    <li>How far they got (some will have detailed plans, others will be exploring)</li>
+                    <li>Grammar/spelling in field journal (it's a thinking space, not formal writing)</li>
+                    <li>Whether they "like" their project (feelings will change)</li>
+                </ul>
+
+                <div class="tip-box">
+                    This is a low-stakes launch day. Students are exploring. Your role is facilitator and observer, not evaluator. Save formal assessment for mid-semester and final submissions.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Connection to Course Concepts</h2>
+
+                <h3>How This Relates to Chapter 1</h3>
+                <p>Students have learned about three types of intelligence (Lesson 1.1) and three types of AI (Lesson 1.2). They've met Alia and tested its boundaries (Lessons 1.3-1.5). Now they're applying that knowledge:</p>
+                <ul>
+                    <li><strong>Pattern recognition vs. understanding:</strong> Students will notice AI generates ideas based on patterns in creative writing, not because it "understands" storytelling</li>
+                    <li><strong>AI limitations:</strong> Generic suggestions reveal training data patterns</li>
+                    <li><strong>Human role:</strong> Students must provide direction, specificity, creative vision</li>
+                    <li><strong>Collaboration dynamics:</strong> Who leads? Who follows? How does this partnership actually work?</li>
+                </ul>
+
+                <h3>Seeds for Future Chapters</h3>
+                <p>Today's experiences set up concepts they'll explore later:</p>
+                <ul>
+                    <li><strong>Chapter 2:</strong> Why does AI give generic responses? (Training data patterns)</li>
+                    <li><strong>Chapter 3:</strong> How can I get better responses? (Prompt engineering)</li>
+                    <li><strong>Chapter 5:</strong> What biases appear in AI's character suggestions? (Bias in training data)</li>
+                    <li><strong>Chapter 7:</strong> What's the difference between human-created and AI-created content? (Authenticity)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Teacher Reflection</h2>
+
+                <h3>After This Lesson</h3>
+                <p>Take a few minutes to note:</p>
+                <ul>
+                    <li>Which students seem excited vs. anxious about the project?</li>
+                    <li>What common misconceptions emerged that you need to address?</li>
+                    <li>Did timing work, or do you need to adjust for next Project Day?</li>
+                    <li>What surprising insights did students share?</li>
+                    <li>Are there students who will need extra support with the creative project?</li>
+                </ul>
+
+                <div class="tip-box">
+                    Students' initial anxiety is normal. By Lesson 2.9 (next Project Day), they'll be more comfortable with both Alia and the creative process. First time is always hardest.
+                </div>
+            </div>
+
+            <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <h2 style="color: white; border-bottom: 3px solid white; margin-top: 0;">Well Done!</h2>
+                <p style="font-size: 1.1em; margin-top: 15px;">You've launched students on their semester-long creative journey. They've taken their first steps into human-AI collaboration and begun documenting what that experience feels like.</p>
+                <p style="margin-top: 15px;"><strong>Next Lesson:</strong> 1.7 - Intelligence All Around Us (Discussion Day)</p>
+            </div>
+
+        </div><!-- End scroll-content -->
+    </div><!-- End page-container -->
+
+</body>
+</html>
